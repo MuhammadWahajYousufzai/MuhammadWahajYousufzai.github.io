@@ -1703,8 +1703,28 @@
       </div>
     </div>
 
+    <h3 class="mcp-subhead">Trust built into the workflow</h3>
+    <div class="mcp-support">
+      <div>
+        <h3>Server-authoritative pricing</h3>
+        <p>Every tool call re-reads the live product catalog and derives tier pricing on the server. The agent never supplies prices — totals are re-computed from current stock and tier rules at confirmation time, not trusted from the conversation.</p>
+      </div>
+      <div>
+        <h3>Enforced quote lifecycle</h3>
+        <p>Quotes expire after 30 minutes, are single-use, and are bound to a delivery city. Expired, already-consumed, or city-mismatched confirmations are rejected server-side — the agent cannot talk its way past them.</p>
+      </div>
+      <div>
+        <h3>Idempotent, schema-checked tools</h3>
+        <p>Each tool input is validated against a Zod schema before execution, and <span class="mono">confirm_order</span> requires an idempotency key so agent retries can never create duplicate orders. Tools carry MCP annotations (read-only vs. idempotent mutation) so clients know what is safe to run automatically.</p>
+      </div>
+      <div>
+        <h3>Customer data kept minimal</h3>
+        <p>The agent collects only a written address and city — never GPS coordinates or live location, enforced in both the server instructions and the data path. Order lookups can require a phone-number match, and the access-token check uses constant-time comparison.</p>
+      </div>
+    </div>
+
     <div class="mcp-guardrail">
-      <strong>Trust built into the workflow:</strong> products and prices come from the live catalog; the server re-checks quote expiry and delivery city before creating an order; and the customer-service prompt requires the agent to present the full quote and wait for explicit approval before ordering. Authentication, when enabled, uses constant-time token comparison.
+      <strong>Governance at three layers:</strong> server-side validation on every mutation; policy-as-code served as versioned MCP resources (delivery, payment, support); and an embedded customer-service prompt that forces the agent to show the full quote and wait for explicit approval before ordering — with escalation to a human for sensitive cases.
     </div>
 
   </div>
