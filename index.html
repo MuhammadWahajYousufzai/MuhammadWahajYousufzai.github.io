@@ -170,6 +170,21 @@
     font-weight:500;
     color:var(--ink-faint);
     letter-spacing:.02em;
+    text-transform:uppercase;
+  }
+
+  .eyebrow::before{
+    content:"";
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:var(--lime);
+    margin-right:9px;
+    vertical-align:1px;
+  }
+
+  .cta .eyebrow::before{
+    background:var(--lime-ink);
   }
 
   .eyebrow.lime{
@@ -378,8 +393,17 @@
 
   .proc-row .idx{
     font-family:'IBM Plex Mono',monospace;
-    font-size:var(--fs-small);
-    color:var(--ink-faint);
+    font-size:.72rem;
+    color:var(--ink-dim);
+    width:34px;
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:#fff;
+    box-sizing:border-box;
   }
 
   .proc-row h3{
