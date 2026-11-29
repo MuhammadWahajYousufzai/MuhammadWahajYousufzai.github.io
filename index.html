@@ -1575,7 +1575,7 @@
     <div class="mcp-support cols3">
       <div>
         <h3>Server-authoritative pricing</h3>
-        <p>Every tool call re-reads the live product catalog and derives tier pricing on the server. The agent never supplies prices — totals are re-computed from current stock and tier rules at confirmation time, not trusted from the conversation.</p>
+        <p>The agent supplies only product IDs, quantities, and city — never prices. Every quote is priced on the server from the live catalog's tier rules, and <span class="mono">confirm_order</span> accepts only a <span class="mono">quoteId</span>, creating the order from the frozen quote — so the basket and total are locked at quote time and cannot be altered between quote and order.</p>
       </div>
       <div>
         <h3>Enforced quote lifecycle</h3>
