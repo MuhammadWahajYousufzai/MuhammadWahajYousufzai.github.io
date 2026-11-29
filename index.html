@@ -1588,7 +1588,7 @@
     </div>
 
     <div class="mcp-guardrail">
-      <strong>Governance at three layers:</strong> code-level enforcement on every mutation — <span class="mono">confirm_order</span> structurally requires a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call, so the quote-then-approve order flow is impossible to skip at the API layer, whatever the model decides; policy-as-code served as versioned MCP resources (delivery, payment, support); and a server-exposed MCP prompt — <span class="mono">yousuf_rice_customer_service</span>, a reusable, invocable workflow template clients fetch via <span class="mono">prompts/get</span> — that structures what code cannot verify: present the full quote, wait for the customer's explicit approval before ordering, and escalate sensitive cases to a human.
+      <strong>Governance at three layers:</strong> code-level enforcement on every mutation — <span class="mono">confirm_order</span> structurally requires a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call, so the quote-then-approve order flow is impossible to skip at the API layer, whatever the model decides; policy-as-code served as versioned MCP resources (delivery, payment, support); and a server-exposed MCP prompt — <span class="mono">yousuf_rice_customer_service</span>, a reusable, invocable template clients fetch via <span class="mono">prompts/get</span> — covering the conversational obligations a stateless server cannot enforce, because it sees only tool calls, never the chat: show the full quote, wait for the customer's explicit approval before ordering, and escalate sensitive cases to a human.
     </div>
 
   </div>
