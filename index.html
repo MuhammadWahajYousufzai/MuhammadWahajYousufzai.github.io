@@ -1566,8 +1566,8 @@
         </div>
       </div>
       <div>
-        <h3>Server-exposed MCP prompt</h3>
-        <p><span class="mono">yousuf_rice_customer_service</span> — a registered prompt template clients discover via <span class="mono">prompts/list</span> and invoke via <span class="mono">prompts/get</span> — returns the operational message set for verifying products, presenting the full quote before ordering, following delivery/payment policies, and escalating sensitive cases.</p>
+        <h3>Server prompt template</h3>
+        <p><span class="mono">yousuf_rice_customer_service</span> — a registered MCP prompt clients can invoke — covering product verification, presenting the full quote before ordering, delivery/payment policy, and escalation of sensitive cases.</p>
       </div>
     </div>
 
@@ -1588,7 +1588,7 @@
     </div>
 
     <div class="mcp-guardrail">
-      <strong>Governance at three layers:</strong> code-level enforcement on every mutation — <span class="mono">confirm_order</span> structurally requires a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call, so the quote-then-approve order flow is impossible to skip at the API layer, whatever the model decides; policy-as-code served as versioned MCP resources (delivery, payment, support); and a server-exposed MCP prompt — <span class="mono">yousuf_rice_customer_service</span>, a reusable, invocable template clients fetch via <span class="mono">prompts/get</span> — covering the conversational obligations that live on the client side of the protocol: the server exchanges tool calls and prompts, but the dialogue between customer and agent — show the full quote, wait for the customer's explicit approval before ordering, and escalate sensitive cases to a human — is conducted by the client, where only instructions can reach it.
+      <strong>Three layers of governance:</strong> server-side validation on every mutation — <span class="mono">confirm_order</span> accepts only a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call; policy served as versioned MCP resources (delivery, payment, support); and an MCP prompt template — <span class="mono">yousuf_rice_customer_service</span> — defining the conversation rules: show the full quote, get explicit approval before ordering, escalate sensitive cases to a human.
     </div>
 
   </div>
