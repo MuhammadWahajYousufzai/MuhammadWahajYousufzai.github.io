@@ -1588,7 +1588,7 @@
     </div>
 
     <div class="mcp-guardrail">
-      <strong>Governance at three layers:</strong> server-side validation on every mutation; policy-as-code served as versioned MCP resources (delivery, payment, support); and an embedded customer-service prompt that forces the agent to show the full quote and wait for explicit approval before ordering — with escalation to a human for sensitive cases.
+      <strong>Governance at three layers:</strong> code-level enforcement on every mutation — <span class="mono">confirm_order</span> structurally requires a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call, so the quote-then-approve order flow is impossible to skip at the API layer, whatever the model decides; policy-as-code served as versioned MCP resources (delivery, payment, support); and an embedded customer-service prompt layered on top for what code cannot verify — present the full quote, wait for the customer's explicit approval before ordering, and escalate sensitive cases to a human.
     </div>
 
   </div>
