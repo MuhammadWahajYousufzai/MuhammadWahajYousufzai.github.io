@@ -1493,7 +1493,6 @@
         <div class="mcp-stats">
           <div><strong>06</strong><span>customer tools</span></div>
           <div><strong>04</strong><span>policy resources</span></div>
-          <div><strong>01</strong><span>service prompt</span></div>
         </div>
 
         <div class="mcp-endpoint">POST /api/mcp · stateless Streamable HTTP · JSON Schema-validated tools</div>
@@ -1554,20 +1553,16 @@
       </div>
     </div>
 
-    <h3 class="mcp-subhead">Resources and prompts the server exposes</h3>
+    <h3 class="mcp-subhead">Resources the server exposes</h3>
     <div class="mcp-support">
-      <div>
-        <h3>Four MCP resources</h3>
+      <div style="grid-column:1 / -1;">
+        <h3>Four MCP resources — the authoritative source of truth for the model</h3>
         <div class="mcp-resource-list">
           <span>yousuf-rice://policies/customer-service</span>
           <span>yousuf-rice://policies/delivery</span>
           <span>yousuf-rice://policies/payment</span>
           <span>yousuf-rice://company/contact-information</span>
         </div>
-      </div>
-      <div>
-        <h3>Server prompt template</h3>
-        <p><span class="mono">yousuf_rice_customer_service</span> — a registered MCP prompt clients can invoke — covering product verification, presenting the full quote before ordering, delivery/payment policy, and escalation of sensitive cases.</p>
       </div>
     </div>
 
@@ -1588,7 +1583,7 @@
     </div>
 
     <div class="mcp-guardrail">
-      <strong>Three layers of governance:</strong> server-side validation on every mutation — <span class="mono">confirm_order</span> accepts only a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call, with tool descriptions the model reads at call time; policy served as versioned MCP resources (delivery, payment, support); and the <span class="mono">yousuf_rice_customer_service</span> prompt the client invokes for the conversation rules: show the full quote, get explicit approval before ordering, escalate sensitive cases to a human.
+      <strong>Three layers of governance:</strong> server-side validation on every mutation — <span class="mono">confirm_order</span> accepts only a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call; MCP resources as the authoritative source of truth — delivery, payment, and support policies; and tool descriptions with JSON schemas the model sees before it selects a tool, so it knows what each tool does and which parameters it needs.
     </div>
 
   </div>
@@ -1631,7 +1626,7 @@
       <div class="cap-row">
         <div class="cat">MCP SERVER ENGINEERING</div>
         <div class="items">
-          Production remote MCP · Streamable HTTP · Zod-validated tools · quote-before-confirm order flows · policy resources &amp; agent prompts · OpenRouter
+          Production remote MCP · Streamable HTTP · Zod-validated tools · quote-before-confirm order flows · policy resources · OpenRouter
         </div>
       </div>
 
