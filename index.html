@@ -1588,7 +1588,7 @@
     </div>
 
     <div class="mcp-guardrail">
-      <strong>Three layers of governance:</strong> server-side validation on every mutation — <span class="mono">confirm_order</span> accepts only a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call; policy served as versioned MCP resources (delivery, payment, support); and an MCP prompt template — <span class="mono">yousuf_rice_customer_service</span> — defining the conversation rules: show the full quote, get explicit approval before ordering, escalate sensitive cases to a human.
+      <strong>Three layers of governance:</strong> server-side validation on every mutation — <span class="mono">confirm_order</span> accepts only a live, single-use, city-bound quote from a prior <span class="mono">quote_order</span> call, with tool descriptions the model reads at call time; policy served as versioned MCP resources (delivery, payment, support); and the <span class="mono">yousuf_rice_customer_service</span> prompt the client invokes for the conversation rules: show the full quote, get explicit approval before ordering, escalate sensitive cases to a human.
     </div>
 
   </div>
