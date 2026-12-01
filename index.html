@@ -1503,7 +1503,7 @@
     </h2>
 
     <p class="mcp-lede">
-      I built a production MCP server as a reusable commerce-tool layer—not a single chatbot. Connect it to any MCP-capable interface or agent and it can find products, prepare a live quote, place the customer’s requested Cash on Delivery order after they approve the total, and track that order. The agent experience can change; the business tools do not need to be rebuilt.
+      <strong>What MCP is:</strong> an open standard — a JSON-RPC protocol that connects AI applications to external tools and data through one integration. Build the server once; any MCP-capable client can use it. I built one in production for Yousuf Rice as a reusable commerce-tool layer, not a single chatbot: connect an interface or agent and it can find products, prepare a live quote, place the customer’s requested Cash on Delivery order after they approve the total, and track that order. The agent experience can change; the business tools do not need to be rebuilt.
     </p>
 
     <div class="mcp-overview">
@@ -1584,7 +1584,7 @@
     <h3 class="mcp-subhead">Resources the server exposes</h3>
     <div class="mcp-support">
       <div style="grid-column:1 / -1;">
-        <h3>Four MCP resources — the authoritative source of truth for the model</h3>
+        <h3>Four MCP resources — the authoritative policy data the connected application reads and passes to the model as context</h3>
         <div class="mcp-resource-list">
           <span>yousuf-rice://policies/customer-service</span>
           <span>yousuf-rice://policies/delivery</span>
@@ -1654,7 +1654,7 @@
       <div class="cap-row">
         <div class="cat">MCP SERVER ENGINEERING</div>
         <div class="items">
-          Remote MCP server on Streamable HTTP · official TypeScript SDK · Zod-validated tools · MCP tool annotations · quote-before-confirm order flow · idempotency keys · policy resources · Bearer token auth
+          Remote MCP server on Streamable HTTP · official TypeScript SDK · Zod-validated tools · MCP tool annotations · quote-before-confirm order flow · idempotency keys · policy resources
         </div>
       </div>
 
